@@ -1,7 +1,7 @@
 # PolicyPilot — Legal & Compliance Policy & Contract Clause Assistant with Grounded Q&A
 
-**Tagline:** *"Smarter Policy Analysis. Answers You Can Verify."*  
-**Academic Reference:** Case Study No. 103 — AI and Prompt Engineering (B.Tech CSE, Semester II)
+*"Smarter Policy Analysis. Answers You Can Verify."*  
+
 
 > **Important Disclaimer:** PolicyPilot is an AI-assisted document analysis and information retrieval system created for academic and compliance-review workflows. **It never provides legal advice.** All important, conflicting, or uncertain outputs must be confirmed by an authorized human reviewer.
 
@@ -64,26 +64,8 @@ npm --prefix frontend install
 
 ---
 
-## 5. Environment Variables
 
-Copy `.env.example` to `.env` if you wish to customize paths or configure an OpenAI-compatible LLM:
-
-| Variable | Default | Description |
-| --- | --- | --- |
-| `OPENAI_API_KEY` | *(empty)* | Optional API key for Real LLM Mode. Leave empty for Demo Mode. |
-| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | OpenAI-compatible API base URL. |
-| `OPENAI_MODEL` | `gpt-4o-mini` | Chat completion model name. |
-| `OPENAI_EMBEDDING_MODEL` | `text-embedding-3-small` | Embedding model name. |
-| `POLICYPILOT_DB_PATH` | `data/policypilot.db` | SQLite database location. |
-| `POLICYPILOT_UPLOAD_DIR` | `data/uploads` | Uploaded document directory. |
-| `MAX_UPLOAD_MB` | `25` | Maximum upload file size in MB. |
-| `BACKEND_URL` | `http://127.0.0.1:8000` | Backend proxy target used by Next.js rewrites. |
-
-Never commit `.env` or hardcode API keys in source files.
-
----
-
-## 6. How to Run Frontend & Backend
+## 5. How to Run Frontend & Backend
 
 Open two terminals in the project root:
 
@@ -101,7 +83,7 @@ Then open **http://localhost:3000** in your browser.
 
 ---
 
-## 7. Demo Mode vs. Real LLM Mode
+## 6. Demo Mode vs. Real LLM Mode
 
 - **Demo Mode (Default — No API Key Required):**
   - Runs 100% locally using the synthetic 30-page `AetherGrid_IT_Employee_Policy_30Page.pdf`, deterministic TF-IDF + synonym retrieval, conflict detection (e.g., Page 8 Net 30 vs Page 27 Legacy Tier-B Net 45), Stage 4 verbatim quote verification, and Human Review escalation.
@@ -113,7 +95,7 @@ Then open **http://localhost:3000** in your browser.
 
 ---
 
-## 8. Sample Questions Included
+## 7. Sample Questions Included
 
 PolicyPilot includes **28 clickable sample questions** on the **Ask PolicyPilot** page (and 32 automated test cases), including:
 - *How many paid annual privilege leaves are allowed per year?*
@@ -128,7 +110,7 @@ PolicyPilot includes **28 clickable sample questions** on the **Ask PolicyPilot*
 
 ---
 
-## 9. Testing Instructions
+## 8. Testing Instructions
 
 Run the automated end-to-end backend & pipeline test suite:
 ```bash
@@ -145,7 +127,7 @@ You can also execute the **32-case evaluation suite** and **10-run reliability t
 
 ---
 
-## 10. Limitations
+## 9. Limitations
 
 1. Scanned image-only PDFs without embedded selectable text require external OCR before uploading.
 2. Demo Mode relies on deterministic lexical/TF-IDF + synonym matching; deeply paraphrased queries may require Real LLM Mode for optimal semantic recall.
